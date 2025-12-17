@@ -5,6 +5,10 @@ package com.sara;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Hello world!");
+        Equipo equipoAzul = new Equipo("AZUL");
+        Equipo equipoRojo = new Equipo("ROJO");
+
+        equipoAzul.iniciarCarrera();
+        equipoRojo.iniciarCarrera();
     }
-}
+}         

@@ -1,28 +1,30 @@
 package com.sara;
 
-public class Corredor extends Thread {
-    String nombre;
-    Corredor anterior;
-    int distancia;
+import java.util.Random;
 
-    public Corredor(String nombre, Corredor anterior) {
-        this.nombre = nombre;
-        this.anterior = anterior;
+public class Corredor implements Runnable {
+    private String corredor;
 
-        this.distancia = 500 + (int) (Math.random() * 1501);
-
+    public String getNombre() {
+        return corredor;
+    }
+    public Corredor(String corredor) {
+        this.corredor = corredor;
     }
 
+    @Override
     public void run() {
+        try {
+            System.out.println(this.corredor + " comenzaste a correeeeer!");
 
-        if (anterior != null)
-            System.out.println("CORREDOR!!" + nombre +" puedes comenzar tu carrera...");
+            Thread.sleep(new Random().nextInt(3000) + 1000);
+            System.out.println(this.corredor + " termino su carrera, siguienteee");
 
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
     }
-
-    public void correr() {
-        
-    }
-
 
 }
+
+
